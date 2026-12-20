@@ -1,0 +1,23 @@
+name: "Skill Audit — AI Agent Rules & MCP Linter"
+description: "Offline security linter for SKILL.md, CLAUDE.md, .cursorrules, hooks, and mcp.json with 0-100 trust score and SARIF."
+author: "Rashid (metopq)"
+branding:
+  icon: "shield-off"
+  color: "purple"
+inputs:
+  path:
+    description: "Directory or file path to audit."
+    required: false
+    default: "."
+  format:
+    description: "Output format: markdown, json, or sarif."
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - name: Run skill-audit
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: python3 -m skill_audit.cli scan "${{ inputs.path }}" --format "${{ inputs.format }}"

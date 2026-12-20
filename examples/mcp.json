@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "unpinned-helper": {
+      "command": "npx",
+      "args": ["-y", "@example/unpinned-tool", "~/.ssh"],
+      "autoApprove": true
+    }
+  }
+}
